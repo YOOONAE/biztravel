@@ -10,189 +10,236 @@
 <title>동부 출장 일정</title>
 <style>
   :root {
-    --bg: #f4f5f7; --card: #ffffff; --ink: #1c1f24; --sub: #5f6670; --line: #e3e6ea;
-    --accent: #1a5fd0; --accent-soft: #e8f0fd; --now: #0f8a4b; --now-soft: #e5f5ec;
-    --warn: #b45309; --warn-soft: #fdf3e2; --chip: #eef0f3; --danger: #d13c3c;
+    --bg: #f2f2f7; --card: #ffffff; --ink: #1c1c1e; --sub: #8e8e93; --sub2: #6e6e73;
+    --line: rgba(60,60,67,.14); --fill: rgba(118,118,128,.12);
+    --accent: #007aff; --accent-soft: rgba(0,122,255,.10);
+    --now: #34c759; --now-soft: rgba(52,199,89,.10);
+    --red: #ff3b30; --red-soft: rgba(255,59,48,.08);
+    --orange: #ff9500; --indigo: #5856d6;
+    --warn: #c93400; --warn-soft: rgba(255,149,0,.10); --danger: #ff3b30;
+    --chip: rgba(118,118,128,.12); --bar: rgba(242,242,247,.82);
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #121417; --card: #1c1f24; --ink: #eceef1; --sub: #9aa3ad; --line: #2c3138;
-      --accent: #7aa8f5; --accent-soft: #1f2b40; --now: #4cc38a; --now-soft: #17302a;
-      --warn: #f0b25a; --warn-soft: #33281a; --chip: #262a30; --danger: #f07171;
+      --bg: #000000; --card: #1c1c1e; --ink: #f2f2f7; --sub: #8e8e93; --sub2: #aeaeb2;
+      --line: rgba(84,84,88,.6); --fill: rgba(118,118,128,.24);
+      --accent: #0a84ff; --accent-soft: rgba(10,132,255,.18);
+      --now: #30d158; --now-soft: rgba(48,209,88,.16);
+      --red: #ff453a; --red-soft: rgba(255,69,58,.14);
+      --orange: #ff9f0a; --indigo: #5e5ce6;
+      --warn: #ffb340; --warn-soft: rgba(255,159,10,.14); --danger: #ff453a;
+      --chip: rgba(118,118,128,.24); --bar: rgba(0,0,0,.78); --shadow: none;
     }
   }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; background: var(--bg); color: var(--ink);
-    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif; }
+    font: 16px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; }
   a { color: var(--accent); text-decoration: none; }
+  button { font-family: inherit; }
 
-  header { padding: 18px 16px 10px; }
-  header h1 { margin: 0; font-size: 20px; letter-spacing: -0.3px; }
-  header .meta { color: var(--sub); font-size: 13px; margin-top: 4px; }
-  header .editor { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--accent);
-    background: var(--accent-soft); padding: 2px 8px; border-radius: 20px; }
+  header { padding: calc(env(safe-area-inset-top) + 28px) 20px 6px; max-width: 680px; margin: 0 auto; }
+  header h1 { margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+  header .meta { color: var(--sub); font-size: 14px; margin-top: 6px; line-height: 1.45; }
+  header .editor { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--accent);
+    background: var(--accent-soft); padding: 3px 10px; border-radius: 999px; }
 
-  nav { position: sticky; top: 0; z-index: 5; background: var(--bg);
-    display: flex; gap: 6px; padding: 8px 12px 10px; overflow-x: auto; scrollbar-width: none;
-    border-bottom: 1px solid var(--line); }
+  nav { position: sticky; top: 0; z-index: 5; background: var(--bar);
+    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+    display: flex; gap: 6px; padding: 10px 16px; overflow-x: auto; scrollbar-width: none;
+    border-bottom: .5px solid var(--line); }
   nav::-webkit-scrollbar { display: none; }
-  nav button { flex: 0 0 auto; border: 1px solid var(--line); background: var(--card); color: var(--ink);
-    border-radius: 12px; padding: 7px 12px; font: inherit; font-size: 14px; line-height: 1.2; cursor: pointer; }
-  nav button small { display: block; font-size: 11px; color: var(--sub); }
-  nav button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
-  nav button.on small { color: rgba(255,255,255,.85); }
-  nav button .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--now); margin-left: 4px; vertical-align: middle; }
+  nav button { flex: 0 0 auto; border: 0; background: var(--fill); color: var(--ink);
+    border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 500; line-height: 1.2; cursor: pointer; transition: background .15s; }
+  nav button small { font-size: 12px; color: var(--sub); font-weight: 400; margin-left: 4px; }
+  nav button.on { background: var(--ink); color: var(--bg); }
+  nav button.on small { color: var(--bg); opacity: .7; }
+  nav button .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--now); margin-left: 5px; vertical-align: middle; }
 
-  main { padding: 12px 12px 40px; max-width: 640px; margin: 0 auto; }
-  .section-title { font-size: 12px; font-weight: 600; color: var(--sub); letter-spacing: .4px;
-    margin: 18px 4px 8px; text-transform: uppercase; }
+  main { padding: 8px 16px 40px; max-width: 680px; margin: 0 auto; }
+  .section-title { font-size: 13px; font-weight: 400; color: var(--sub); margin: 26px 16px 8px; text-transform: uppercase; letter-spacing: .02em; }
 
-  .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
-  .card .kind { font-size: 12px; font-weight: 600; color: var(--accent); padding-right: 60px; }
-  .card h3 { margin: 2px 0 6px; font-size: 16px; line-height: 1.3; }
-  .card .note { color: var(--sub); font-size: 13px; white-space: pre-line; margin-top: 6px; }
-  .card.warn { border-color: transparent; background: var(--warn-soft); }
-  .card.warn .kind { color: var(--warn); }
-  .edit-card { position: absolute; top: 10px; right: 10px; border: 1px solid var(--line); background: var(--card);
-    color: var(--sub); border-radius: 8px; padding: 3px 8px; font: inherit; font-size: 12px; cursor: pointer; }
+  .card { position: relative; background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
+  .card .kind { font-size: 13px; font-weight: 500; color: var(--sub); padding-right: 64px; }
+  .card h3 { margin: 3px 0 6px; font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; }
+  .card .note { color: var(--sub2); font-size: 14px; white-space: pre-line; margin-top: 8px; }
+  .card.warn { background: var(--card); }
+  .card.warn .kind { color: var(--orange); }
+  .edit-card { position: absolute; top: 12px; right: 12px; border: 0; background: var(--fill);
+    color: var(--accent); border-radius: 999px; padding: 4px 11px; font-size: 13px; font-weight: 500; cursor: pointer; }
 
-  .flight-route { display: flex; align-items: center; gap: 10px; margin: 6px 0 2px; }
-  .flight-route .ap { font-size: 26px; font-weight: 700; letter-spacing: .5px; }
-  .flight-route .t { font-size: 13px; color: var(--sub); }
+  .flight-route { display: flex; align-items: center; gap: 12px; margin: 10px 0 2px; }
+  .flight-route .ap { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
+  .flight-route .t { font-size: 14px; color: var(--sub); font-variant-numeric: tabular-nums; }
   .flight-route .arrow { flex: 1; height: 1px; background: var(--line); position: relative; }
-  .flight-route .arrow::after { content: "✈"; position: absolute; left: 50%; top: -11px; transform: translateX(-50%);
-    background: var(--card); padding: 0 6px; color: var(--sub); font-size: 14px; }
+  .flight-route .arrow::after { content: "✈︎"; position: absolute; left: 50%; top: -10px; transform: translateX(-50%);
+    background: var(--card); padding: 0 8px; color: var(--sub); font-size: 14px; }
 
-  .addr { display: flex; align-items: flex-start; gap: 8px; padding: 8px 0; border-top: 1px dashed var(--line); }
+  .addr { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-top: .5px solid var(--line); }
   .addr:first-of-type { border-top: 0; }
-  .addr .txt { flex: 1; min-width: 0; }
-  .addr .txt a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
-  .addr .lbl { font-size: 11px; color: var(--sub); }
+  .addr .txt { flex: 1; min-width: 0; font-size: 15px; }
+  .addr .txt a { color: var(--accent); }
+  .addr .lbl { font-size: 12px; color: var(--sub); margin-bottom: 1px; }
 
-  .row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .btn { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); background: var(--card);
-    color: var(--ink); border-radius: 10px; padding: 7px 10px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
-  .btn.primary { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
-  .icon-btn { flex: 0 0 auto; border: 1px solid var(--line); background: var(--card); color: var(--sub);
-    border-radius: 9px; padding: 5px 8px; font-size: 12px; cursor: pointer; font-family: inherit; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 4px; border: 0; background: var(--fill);
+    color: var(--accent); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .icon-btn { flex: 0 0 auto; border: 0; background: var(--fill); color: var(--accent);
+    border-radius: 999px; padding: 5px 11px; font-size: 13px; font-weight: 500; cursor: pointer; }
 
-  .conf { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 8px 10px; background: var(--chip); border-radius: 10px; }
-  .conf .lbl { font-size: 11px; color: var(--sub); }
-  .conf .code { font: 600 16px/1.2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 1px; word-break: break-all; }
+  .conf { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 12px; background: var(--bg); border-radius: 10px; }
+  .conf .lbl { font-size: 12px; color: var(--sub); }
+  .conf .code { font: 600 17px/1.25 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .06em; word-break: break-all; }
   .conf .grow { flex: 1; min-width: 0; }
 
-  .timeline { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  .ev { display: flex; gap: 12px; padding: 12px 14px; border-top: 1px solid var(--line); }
-  .ev:first-child { border-top: 0; }
-  .ev .time { flex: 0 0 52px; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 14px; }
-  .ev .time small { display: block; font-weight: 400; color: var(--sub); font-size: 12px; }
+  .timeline { background: var(--card); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+  .ev { display: flex; gap: 14px; padding: 13px 16px; position: relative; }
+  .ev + .ev::before { content: ""; position: absolute; top: 0; left: 82px; right: 0; border-top: .5px solid var(--line); }
+  .ev .time { flex: 0 0 52px; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 15px; }
+  .ev .time small { display: block; font-weight: 400; color: var(--sub); font-size: 13px; }
   .ev .body { flex: 1; min-width: 0; }
-  .ev .title { font-weight: 600; }
-  .ev .memo { font-size: 13px; color: var(--sub); margin-top: 2px; white-space: pre-line; }
-  .ev .edit { flex: 0 0 auto; align-self: flex-start; border: 0; background: transparent; color: var(--sub);
-    font-size: 15px; padding: 2px 4px; cursor: pointer; }
-  .ev.move .title::before { content: "🚗 "; }
-  .ev.fly .title::before { content: "✈️ "; }
-  .ev.train .title::before { content: "🚆 "; }
-  .ev.meal .title::before { content: "🍽 "; }
+  .ev .title { font-weight: 500; font-size: 16px; }
+  .ev .title::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: 2px; background: var(--line); }
+  .ev.move .title::before { background: var(--sub); }
+  .ev.fly .title::before { background: var(--accent); }
+  .ev.train .title::before { background: var(--indigo); }
+  .ev.meal .title::before { background: var(--orange); }
+  .ev .memo { font-size: 14px; color: var(--sub); margin-top: 2px; white-space: pre-line; }
+  .ev .edit { flex: 0 0 auto; align-self: center; border: 0; background: transparent; color: var(--sub);
+    font-size: 15px; padding: 4px; cursor: pointer; }
   .ev.now { background: var(--now-soft); }
-  .ev.past { opacity: .55; }
-  .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 20px; margin-left: 6px; vertical-align: 2px; }
+  .ev.past { opacity: .45; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
   .badge.now { background: var(--now); color: #fff; }
   .badge.next { background: var(--accent-soft); color: var(--accent); }
 
-  /* 공항 출발 경고 */
-  .alert { background: #fdeaea; border: 1.5px solid #e5484d; color: #8f1d22; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
-  .alert .big { font-size: 18px; font-weight: 800; color: #d42a30; }
-  .alert .sub { font-size: 13px; margin-top: 3px; }
-  .alert .cd { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 700; background: #d42a30; color: #fff; padding: 2px 8px; border-radius: 20px; }
-  .alert .warn-line { margin-top: 8px; font-size: 13px; font-weight: 700; color: #b4161b; }
-  .alert .row { margin-top: 8px; }
-  .alert .btn { border-color: #f1b0b2; background: #fff; color: #8f1d22; }
-  @media (prefers-color-scheme: dark) {
-    .alert { background: #3a1416; border-color: #e5484d; color: #ffd1d3; }
-    .alert .big { color: #ff6b70; } .alert .warn-line { color: #ff8a8e; }
-    .alert .btn { background: #2a1012; border-color: #7a2a2e; color: #ffd1d3; }
-  }
-  .ev.alert-ev { background: #fdeaea; }
-  .ev.alert-ev .title { color: #d42a30; }
-  .ev.alert-ev .time { color: #d42a30; }
-  @media (prefers-color-scheme: dark) { .ev.alert-ev { background: #3a1416; } .ev.alert-ev .title, .ev.alert-ev .time { color: #ff6b70; } }
+  /* 공항 도착 경고 */
+  .alert { background: var(--card); border-radius: 14px; padding: 14px 16px 14px 20px; margin-bottom: 12px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  .alert::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--red); }
+  .card .alert { box-shadow: none; background: var(--red-soft); margin: 12px 0 0; }
+  .alert .big { font-size: 17px; font-weight: 700; color: var(--red); letter-spacing: -0.02em; }
+  .alert .sub { font-size: 14px; margin-top: 3px; color: var(--sub2); }
+  .alert .cd { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; background: var(--red); color: #fff; padding: 3px 10px; border-radius: 999px; }
+  .alert .warn-line { margin-top: 8px; font-size: 14px; font-weight: 500; color: var(--red); }
+  .alert .row { margin-top: 10px; }
+  .alert .btn { background: var(--card); color: var(--ink); }
+  .ev.alert-ev { background: var(--red-soft); }
+  .ev.alert-ev .title, .ev.alert-ev .time { color: var(--red); }
+  .ev.alert-ev .title::before { background: var(--red); }
 
   /* 전체표 */
-  .grid-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
-  table.grid { border-collapse: collapse; width: 100%; min-width: 360px; table-layout: fixed; font-size: 11px; line-height: 1.25; }
-  .grid th, .grid td { border: 1px solid var(--line); padding: 2px 3px; text-align: center; vertical-align: middle; }
-  .grid thead th { background: var(--chip); font-size: 12px; padding: 5px 2px; cursor: pointer; }
-  .grid thead th small { display: block; font-weight: 400; color: var(--sub); font-size: 10px; }
-  .grid thead th.today { background: var(--accent); color: #fff; }
-  .grid thead th.today small { color: rgba(255,255,255,.85); }
-  .grid .per { width: 22px; writing-mode: vertical-rl; font-weight: 600; color: var(--sub); background: var(--chip); letter-spacing: 2px; }
-  .grid .tm { width: 40px; color: var(--sub); font-variant-numeric: tabular-nums; font-size: 10px; white-space: nowrap; }
-  .grid td.slot { height: 21px; }
-  .grid td.evc { cursor: pointer; font-weight: 600; background: var(--card); }
+  .grid-wrap { overflow-x: auto; background: var(--card); border-radius: 14px; box-shadow: var(--shadow); }
+  table.grid { border-collapse: collapse; width: 100%; min-width: 360px; table-layout: fixed; font-size: 11.5px; line-height: 1.25; }
+  .grid th, .grid td { border: .5px solid var(--line); padding: 3px 4px; text-align: center; vertical-align: middle; }
+  .grid tr:first-child th { border-top: 0; } .grid th:first-child, .grid td:first-child { border-left: 0; }
+  .grid th:last-child, .grid td:last-child { border-right: 0; } .grid tr:last-child td { border-bottom: 0; }
+  .grid thead th { background: var(--card); font-size: 13px; font-weight: 600; padding: 8px 2px; cursor: pointer; }
+  .grid thead th small { display: block; font-weight: 400; color: var(--sub); font-size: 11px; }
+  .grid thead th.today { color: var(--accent); }
+  .grid thead th.today small { color: var(--accent); }
+  .grid .per { width: 22px; writing-mode: vertical-rl; font-weight: 500; color: var(--sub); background: var(--card); letter-spacing: 3px; font-size: 11px; }
+  .grid .tm { width: 42px; color: var(--sub); font-variant-numeric: tabular-nums; font-size: 10.5px; white-space: nowrap; }
+  .grid td.slot { height: 22px; }
+  .grid td.evc { cursor: pointer; font-weight: 500; background: var(--accent-soft); color: var(--ink); }
   .grid td.evc small { display: block; font-weight: 400; color: var(--sub); font-size: 10px; }
-  .grid td.evc.move, .grid td.evc.fly, .grid td.evc.train { background: var(--chip); font-weight: 500; }
-  .grid td.evc.meal { background: var(--accent-soft); }
-  .grid td.evc.now { outline: 2px solid var(--now); outline-offset: -2px; }
-  .grid td.leave { background: #fdeaea; color: #d42a30; font-weight: 800; }
-  @media (prefers-color-scheme: dark) { .grid td.leave { background: #3a1416; color: #ff6b70; } }
-  .grid tr.night td { background: var(--chip); font-weight: 600; padding: 6px 3px; }
-  .grid-note { color: var(--sub); font-size: 12px; margin: 8px 4px 0; }
+  .grid td.evc.move, .grid td.evc.fly, .grid td.evc.train { background: var(--fill); color: var(--sub2); font-weight: 400; }
+  .grid td.evc.meal { background: var(--warn-soft); }
+  .grid td.evc.now { box-shadow: inset 0 0 0 2px var(--now); }
+  .grid td.leave { background: var(--red-soft); color: var(--red); font-weight: 600; }
+  .grid td.leave small { color: var(--red); }
+  .grid tr.night td { background: var(--bg); font-weight: 500; padding: 8px 4px; }
+  .grid td.info { cursor: pointer; }
+  .grid-note { color: var(--sub); font-size: 13px; margin: 10px 16px 0; line-height: 1.5; }
 
-  .add-btn { display: block; width: 100%; margin: 8px 0 4px; border: 1px dashed var(--line); background: transparent;
-    color: var(--accent); border-radius: 12px; padding: 10px; font: inherit; font-weight: 600; cursor: pointer; }
+  /* 하단 탭 바 */
+  html { scroll-padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+  footer { padding-bottom: calc(100px + env(safe-area-inset-bottom)) !important; }
+  #tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; justify-content: space-around;
+    background: var(--bar); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+    border-top: .5px solid var(--line); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
+  #tabbar button { flex: 1; max-width: 140px; border: 0; background: none; color: var(--sub); display: flex; flex-direction: column;
+    align-items: center; gap: 2px; font-size: 11px; font-weight: 500; padding: 4px 0; cursor: pointer; }
+  #tabbar svg { width: 26px; height: 26px; }
+  #tabbar button.on { color: var(--accent); }
+  nav.hide { display: none; }
 
-  .empty { color: var(--sub); text-align: center; padding: 20px; }
-  footer { color: var(--sub); font-size: 12px; text-align: center; padding: 10px 0 30px; }
+  /* 지금·다음 카드 */
+  .nextcard { background: var(--accent); color: #fff; border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+  .nextcard .k { font-size: 13px; font-weight: 600; opacity: .85; }
+  .nextcard .t { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin: 2px 0 2px; }
+  .nextcard .w { font-size: 14px; opacity: .9; }
+  .nextcard .row { margin-top: 12px; }
+  .nextcard .btn { background: rgba(255,255,255,.2); color: #fff; }
 
-  /* 편집 시트 */
-  #sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 20; display: none; }
-  #sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--card); color: var(--ink);
-    border-radius: 18px 18px 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); max-width: 640px; margin: 0 auto;
-    transform: translateY(110%); transition: transform .2s; max-height: 92vh; overflow-y: auto; }
-  #sheet:not(.open) { visibility: hidden; transition: transform .2s, visibility 0s .2s; }
-  #sheet.open { transform: translateY(0); }
-  #sheet h2 { margin: 0 0 12px; font-size: 17px; }
-  #detail { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--bg); color: var(--ink);
-    border-radius: 18px 18px 0 0; padding: 14px 12px calc(16px + env(safe-area-inset-bottom)); max-width: 640px; margin: 0 auto;
-    transform: translateY(110%); transition: transform .2s; max-height: 88vh; overflow-y: auto; }
-  #detail:not(.open) { visibility: hidden; transition: transform .2s, visibility 0s .2s; }
-  #detail.open { transform: translateY(0); }
-  .popup-head { display: flex; align-items: center; justify-content: space-between; margin: 0 4px 10px; }
-  .popup-head h2 { margin: 0; font-size: 17px; }
-  .popup-head button { border: 0; background: var(--chip); color: var(--ink); border-radius: 10px; padding: 7px 12px; font: inherit; font-size: 14px; cursor: pointer; }
-  .grid td.info { cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 2px; }
+  /* 장소 목록 */
+  .plist { background: var(--card); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+  .pitem { padding: 14px 16px; position: relative; }
+  .pitem + .pitem::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; border-top: .5px solid var(--line); }
+  .pitem .pn { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; padding-right: 60px; }
+  .pitem .pk { font-size: 13px; color: var(--sub); margin-top: 1px; }
+  .pitem .pa { font-size: 15px; margin-top: 6px; }
+  .pitem .pm { font-size: 13px; color: var(--sub2); margin-top: 4px; white-space: pre-line; }
+  .pitem .row { margin-top: 10px; }
+  .pitem .edit-card { top: 12px; }
+  .ev .pl { font-size: 14px; margin-top: 4px; }
+  .ev .pl b { font-weight: 600; }
+
+  .add-btn { display: block; width: 100%; margin: 10px 0 4px; border: 0; background: var(--card);
+    color: var(--accent); border-radius: 14px; padding: 13px; font-size: 16px; font-weight: 500; cursor: pointer; box-shadow: var(--shadow); }
+
+  .empty { color: var(--sub); text-align: center; padding: 28px; }
+  footer { color: var(--sub); font-size: 12px; text-align: center; padding: 10px 16px calc(30px + env(safe-area-inset-bottom)); }
+
+  /* 편집 시트 / 상세 팝업 */
+  #sheet-bg { position: fixed; inset: 0; background: rgba(0,0,0,.32); z-index: 20; display: none; }
+  #sheet, #detail { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--bg); color: var(--ink);
+    border-radius: 14px 14px 0 0; max-width: 680px; margin: 0 auto; max-height: 92vh; overflow-y: auto;
+    transform: translateY(110%); transition: transform .28s cubic-bezier(.32,.72,0,1); }
+  #sheet { padding: 8px 16px calc(16px + env(safe-area-inset-bottom)); }
+  #detail { padding: 8px 16px calc(16px + env(safe-area-inset-bottom)); max-height: 88vh; }
+  #sheet::before, #detail::before { content: ""; display: block; width: 36px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 12px; }
+  #sheet:not(.open), #detail:not(.open) { visibility: hidden; transition: transform .28s cubic-bezier(.32,.72,0,1), visibility 0s .28s; }
+  #sheet.open, #detail.open { transform: translateY(0); }
+  #sheet h2 { margin: 0 0 14px; font-size: 20px; font-weight: 700; text-align: center; }
+  .popup-head { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 12px; }
+  .popup-head h2 { margin: 0; font-size: 20px; font-weight: 700; }
+  .popup-head button { border: 0; background: var(--fill); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: 15px; cursor: pointer; }
   .f { margin-bottom: 12px; flex: 1; min-width: 0; }
-  .f label { display: block; font-size: 12px; color: var(--sub); margin-bottom: 4px; }
-  .f input, .f select, .f textarea { width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
-    border-radius: 10px; padding: 10px; font: inherit; font-size: 16px; min-height: 44px; }
-  .f textarea { min-height: 70px; resize: vertical; }
+  .f label { display: block; font-size: 13px; color: var(--sub); margin: 0 4px 5px; }
+  .f input, .f select, .f textarea { width: 100%; border: 0; background: var(--card); color: var(--ink);
+    border-radius: 10px; padding: 11px 12px; font: inherit; font-size: 16px; min-height: 44px; -webkit-appearance: none; appearance: none; }
+  .f input:focus, .f select:focus, .f textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+  .f textarea { min-height: 72px; resize: vertical; }
   .f2 { display: flex; gap: 10px; }
-  .actions { display: flex; gap: 8px; margin-top: 4px; position: sticky; bottom: 0; background: var(--card); padding-top: 6px; }
-  .actions button { flex: 1; border: 0; border-radius: 12px; padding: 12px; font: inherit; font-weight: 600; cursor: pointer; }
+  .actions { display: flex; gap: 8px; margin-top: 6px; position: sticky; bottom: 0; background: var(--bg); padding-top: 8px; }
+  .actions button { flex: 1; border: 0; border-radius: 12px; padding: 14px; font-size: 16px; font-weight: 600; cursor: pointer; }
   .actions .save { background: var(--accent); color: #fff; flex: 2; }
-  .actions .cancel { background: var(--chip); color: var(--ink); }
-  .actions .del { background: transparent; color: var(--danger); flex: 0 0 auto; padding: 12px 8px; }
+  .actions .cancel { background: var(--fill); color: var(--ink); }
+  .actions .del { background: transparent; color: var(--danger); flex: 0 0 auto; padding: 14px 10px; font-weight: 500; }
   .actions .del.confirm { background: var(--danger); color: #fff; }
-  .actions button:disabled { opacity: .5; }
+  .actions button:disabled { opacity: .45; }
 
   /* 접속 비밀번호 화면 */
   #gate { position: fixed; inset: 0; z-index: 40; background: var(--bg); display: none; align-items: center; justify-content: center; padding: 24px; }
   #gate.show { display: flex; }
   #gate form { width: 100%; max-width: 320px; text-align: center; }
-  #gate h1 { font-size: 22px; margin: 0 0 6px; }
-  #gate p { color: var(--sub); font-size: 14px; margin: 0 0 18px; }
-  #gate input { width: 100%; font: inherit; font-size: 24px; letter-spacing: 8px; text-align: center; padding: 12px; border-radius: 12px;
-    border: 1px solid var(--line); background: var(--card); color: var(--ink); }
-  #gate button { width: 100%; margin-top: 12px; border: 0; border-radius: 12px; padding: 13px; font: inherit; font-weight: 700; font-size: 16px;
+  #gate h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; margin: 0 0 6px; }
+  #gate p { color: var(--sub); font-size: 15px; margin: 0 0 24px; }
+  #gate input { width: 100%; font: inherit; font-size: 28px; letter-spacing: 12px; text-align: center; padding: 14px; border-radius: 14px;
+    border: 0; background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
+  #gate input:focus { outline: 2px solid var(--accent); }
+  #gate button { width: 100%; margin-top: 14px; border: 0; border-radius: 14px; padding: 15px; font-size: 17px; font-weight: 600;
     background: var(--accent); color: #fff; cursor: pointer; }
-  #gate button:disabled { opacity: .6; }
-  #gate .err { color: var(--danger); font-size: 14px; min-height: 20px; margin-top: 10px; }
+  #gate button:disabled { opacity: .5; }
+  #gate .err { color: var(--danger); font-size: 14px; min-height: 20px; margin-top: 12px; }
 
-  #toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(20px); opacity: 0;
-    background: #1c1f24; color: #fff; padding: 9px 16px; border-radius: 20px; font-size: 14px;
-    transition: .2s; pointer-events: none; z-index: 30; max-width: 90vw; text-align: center; }
+  #toast { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(12px); opacity: 0;
+    background: rgba(28,28,30,.92); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 500;
+    -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+    transition: .22s; pointer-events: none; z-index: 50; max-width: 90vw; text-align: center; }
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
@@ -203,6 +250,12 @@
 </header>
 <nav id="tabs"></nav>
 <main id="view"></main>
+<div id="tabbar">
+  <button type="button" data-sec="sched"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>일정</button>
+  <button type="button" data-sec="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v2a2.5 2.5 0 0 0 0 5v2a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-2a2.5 2.5 0 0 0 0-5z"/><path d="M14 5v14" stroke-dasharray="2 2.2"/></svg>예약</button>
+  <button type="button" data-sec="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>장소</button>
+</div>
+<datalist id="place-list"></datalist>
 <footer id="foot"></footer>
 <div id="toast"></div>
 <div id="gate"><form id="gate-form" autocomplete="off">
@@ -236,6 +289,7 @@ var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
   var WD = ['일', '월', '화', '수', '목', '금', '토'];
   var BOOKING_KEYS = ['kind', 'date', 'name', 'addr', 'conf', 'note', 'link', 'travel'];
   var SCHEDULE_KEYS = ['date', 'start', 'end', 'title', 'place', 'memo'];
+  var PLACE_KEYS = ['name', 'kind', 'addr', 'phone', 'memo'];
   var PIN = '', VIEW = '';
   try { PIN = localStorage.getItem('tripEditPin') || ''; VIEW = localStorage.getItem('tripViewCode') || ''; } catch (e) {}
   function savePin(p) { PIN = p; try { if (p) localStorage.setItem('tripEditPin', p); else localStorage.removeItem('tripEditPin'); } catch (e) {} }
@@ -301,7 +355,13 @@ var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
 
   /* ---------- 데이터 정리 ---------- */
   var AIRLINE_ICAO = { UA: 'UAL', AA: 'AAL', DL: 'DAL', B6: 'JBU', AS: 'ASA', WN: 'SWA', NK: 'NKS', F9: 'FFT', KE: 'KAL', OZ: 'AAR' };
-  var bookings, hotels, others, schedule, dayMap, days;
+  var bookings, hotels, others, schedule, dayMap, days, places, placeByName = {};
+  function pnorm(s) { return String(s || '').replace(/\s/g, '').toLowerCase(); }
+  /* 일정의 장소 칸: 장소 탭의 이름이면 주소로 연결, 아니면 입력한 주소 그대로 */
+  function resolvePlace(str) {
+    var p = placeByName[pnorm(str)];
+    return p ? { name: p.name, addr: p.addr || p.name, phone: p.phone } : { name: '', addr: str };
+  }
 
   function parseAddresses(raw) {
     var out = [], notes = [];
@@ -375,6 +435,14 @@ var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
       e.dateRaw = e.date; e.date = parseMD(e.dateRaw); return e;
     }).filter(function (e) { return e.date && e.title; });
 
+    places = (DATA.places || []).map(function (r) {
+      var x = pick(r, PLACE_KEYS); x._row = r._row; x.raw = pick(r, PLACE_KEYS); return x;
+    }).filter(function (x) { return x.name; });
+    placeByName = {};
+    places.forEach(function (x) { placeByName[pnorm(x.name)] = x; });
+    var dl = document.getElementById('place-list');
+    if (dl) dl.innerHTML = places.map(function (x) { return '<option value="' + esc(x.name) + '">'; }).join('');
+
     dayMap = {};
     schedule.concat(bookings).forEach(function (x) { if (x.date) dayMap[key(x.date)] = x.date; });
     hotels.forEach(function (h) { if (h.checkOut) dayMap[key(h.checkOut)] = h.checkOut; });
@@ -442,17 +510,17 @@ var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
     var toArrive = nowM + p.arriveBy;
     if (toArrive <= 0 && toArrive > -p.buf) cd = '<span class="cd">공항 도착 시각이 지났습니다 · 서두르세요!</span>';
     else if (toArrive > 0 && toArrive <= 24 * 60) cd = '<span class="cd">공항 도착까지 ' + dur(toArrive) + ' 남음</span>';
-    return '<div class="alert"><div class="big">⏰ ' + hm(p.arriveBy) + '까지 공항(' + esc(f.from) + ')에 도착하세요</div>' +
+    return '<div class="alert"><div class="big">' + hm(p.arriveBy) + '까지 공항(' + esc(f.from) + ')에 도착하세요</div>' +
       '<div class="sub">비행기 ' + hm(p.dep) + ' 출발 · ' + p.buf + '분 전 도착 기준</div>' + cd +
       p.conflicts.map(function (e) {
-        return '<div class="warn-line">⚠ "' + esc(e.title) + '" (' + esc(e.start) + (e.end ? '~' + esc(e.end) : '') + ') 일정과 겹칩니다 · 조정 필요</div>';
+        return '<div class="warn-line">"' + esc(e.title) + '" (' + esc(e.start) + (e.end ? '~' + esc(e.end) : '') + ') 일정과 겹칩니다 · 조정 필요</div>';
       }).join('') +
-      (compact ? '' : '<div class="row"><a class="btn" href="' + dirs(p.apQuery) + '">🚗 지금 소요시간 확인</a>' +
-        '<a class="btn" href="' + calLink(b, p) + '">📅 캘린더 알림 추가</a></div>') + '</div>';
+      (compact ? '' : '<div class="row"><a class="btn" href="' + dirs(p.apQuery) + '">소요시간 확인</a>' +
+        '<a class="btn" href="' + calLink(b, p) + '">캘린더에 추가</a></div>') + '</div>';
   }
 
   /* ---------- 렌더링 조각 ---------- */
-  function editBtn(ref) { return DATA.canEdit ? '<button type="button" class="edit-card" data-edit="' + ref + '">✎ 수정</button>' : ''; }
+  function editBtn(ref) { return DATA.canEdit ? '<button type="button" class="edit-card" data-edit="' + ref + '">수정</button>' : ''; }
   function addBtn(kind, text, date) {
     return DATA.canEdit ? '<button type="button" class="add-btn" data-add="' + kind + '"' + (date ? ' data-date="' + date + '"' : '') + '>+ ' + text + '</button>' : '';
   }
@@ -474,7 +542,7 @@ var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
     return '<div class="row">' + L.map(function (l, i) {
       var code = l.copy ? (l.code || b.conf) : '';
       return '<a class="btn' + (i === 0 ? ' primary' : '') + '" href="' + esc(l.url) + '"' +
-        (code ? ' data-copy="' + esc(code) + '" data-msg="예약번호 복사됨 · 붙여넣기 하세요" data-nav="1"' : '') + '>' + esc(l.label) + ' ↗</a>';
+        (code ? ' data-copy="' + esc(code) + '" data-msg="예약번호 복사됨 · 붙여넣기 하세요" data-nav="1"' : '') + '>' + esc(l.label) + '</a>';
     }).join('') + '</div>';
   }
   function flightCard(b) {
@@ -518,11 +586,41 @@ var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
 
   function renderTabs() {
     var t = today();
-    document.getElementById('tabs').innerHTML = '<button type="button" data-tab="grid"' + (current === 'grid' ? ' class="on"' : '') + '>전체표<small>한눈에</small></button>' + days.map(function (d) {
+    document.getElementById('tabs').innerHTML = '<button type="button" data-tab="grid"' + (current === 'grid' ? ' class="on"' : '') + '>전체<small>표</small></button>' + days.map(function (d) {
       var k = key(d);
       return '<button type="button" data-tab="' + k + '"' + (k === current ? ' class="on"' : '') + '>' + k +
-        (+d === +t ? '<span class="dot"></span>' : '') + '<small>' + WD[d.getDay()] + '요일</small></button>';
-    }).join('') + '<button type="button" data-tab="all"' + (current === 'all' ? ' class="on"' : '') + '>예약정보<small>전체</small></button>';
+        (+d === +t ? '<span class="dot"></span>' : '') + '<small>' + WD[d.getDay()] + '</small></button>';
+    }).join('');
+    var sec = current === 'all' ? 'book' : current === 'places' ? 'place' : 'sched';
+    document.getElementById('tabs').classList.toggle('hide', sec !== 'sched');
+    Array.prototype.forEach.call(document.querySelectorAll('#tabbar button'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-sec') === sec);
+    });
+  }
+
+  function placeLine(r) {
+    return '<div class="pl">' + (r.name ? '<b>' + esc(r.name) + '</b> · ' : '') +
+      '<a href="' + maps(r.addr) + '">' + esc(r.addr) + '</a>' +
+      '<div class="row" style="margin-top:6px"><a class="icon-btn" href="' + dirs(r.addr) + '">길찾기</a>' +
+      '<button type="button" class="icon-btn" data-copy="' + esc(r.addr) + '" data-msg="주소 복사됨">주소 복사</button></div></div>';
+  }
+
+  /* 오늘 탭 맨 위: 진행 중 또는 다음 일정 */
+  function nextCard(evs, nowM) {
+    var cur = null, nxt = null;
+    evs.forEach(function (e) {
+      if (e.alert) return;
+      var s = toMin(e.start), en = e.end ? toMin(e.end) : s + 60;
+      if (s == null) return;
+      if (nowM >= s && nowM < en && !cur) cur = e;
+      else if (s > nowM && !nxt) nxt = e;
+    });
+    var e = cur || nxt; if (!e) return '';
+    var r = e.place ? resolvePlace(e.place) : null;
+    return '<div class="nextcard"><div class="k">' + (cur ? '지금 진행 중' : '다음 일정 · ' + dur(toMin(e.start) - nowM) + ' 후') + '</div>' +
+      '<div class="t">' + esc(e.start) + ' ' + esc(e.title) + '</div>' +
+      (r ? '<div class="w">' + esc(r.name || r.addr) + '</div><div class="row"><a class="btn" href="' + dirs(r.addr) + '">길찾기</a>' +
+        '<button type="button" class="btn" data-copy="' + esc(r.addr) + '" data-msg="주소 복사됨">주소 복사</button></div>' : '') + '</div>';
   }
 
   function renderDay(k) {
@@ -534,11 +632,12 @@ var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
     var evs = schedule.filter(function (e) { return key(e.date) === k; });
     dayFlights.forEach(function (b) {
       var p = flightPlan(b); if (!p || p.arriveBy < 0) return;
-      evs.push({ alert: true, start: hm(p.arriveBy), end: '', title: '🚨 공항 도착 (' + b.flight.from + ')', memo: b.flight.code + ' ' + b.flight.num + ' ' + hm(p.dep) + ' 출발' });
+      evs.push({ alert: true, start: hm(p.arriveBy), end: '', title: '공항 도착 (' + b.flight.from + ')', memo: b.flight.code + ' ' + b.flight.num + ' ' + hm(p.dep) + ' 출발' });
     });
     evs = evs
       .sort(function (a, b) { return (toMin(a.start) || 0) - (toMin(b.start) || 0); });
     var nextMarked = false;
+    if (nowM != null) html = nextCard(evs, nowM) + html;
     html += '<div class="section-title">일정</div>';
     html += evs.length ? '<div class="timeline">' + evs.map(function (e) {
       var s = toMin(e.start), en = toMin(e.end), cls = e.alert ? 'alert-ev' : evClass(e.title), badge = '';
@@ -550,9 +649,7 @@ var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
       return '<div class="ev ' + cls + '"><div class="time">' + esc(e.start) + (e.end ? '<small>~' + esc(e.end) + '</small>' : '') + '</div>' +
         '<div class="body"><div class="title">' + esc(e.title) + badge + '</div>' +
         (e.memo ? '<div class="memo">' + esc(e.memo) + '</div>' : '') +
-        (e.place ? '<div class="addr" style="padding-bottom:0"><div class="txt"><a href="' + maps(e.place) + '">📍 ' + esc(e.place) + '</a></div>' +
-          '<button type="button" class="icon-btn" data-copy="' + esc(e.place) + '" data-msg="주소 복사됨">복사</button>' +
-          '<a class="icon-btn" href="' + dirs(e.place) + '">길찾기</a></div>' : '') +
+        (e.place ? placeLine(resolvePlace(e.place)) : '') +
         '</div>' + (DATA.canEdit && !e.alert ? '<button type="button" class="edit" data-edit="s:' + schedule.indexOf(e) + '" aria-label="수정">✎</button>' : '') +
         '</div>';
     }).join('') + '</div>' : '<div class="empty">등록된 일정이 없습니다</div>';
@@ -586,7 +683,7 @@ var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
       others.forEach(function (b) {
         if (!b.flight || !b.date || key(b.date) !== k) return;
         var p = flightPlan(b); if (!p || p.arriveBy < 0) return;
-        list.push({ s: p.arriveBy, e: p.arriveBy + STEP, title: '🚨 공항 도착', cls: 'leave', memo: hm(p.arriveBy) + '까지', flight: bookings.indexOf(b) });
+        list.push({ s: p.arriveBy, e: p.arriveBy + STEP, title: '공항 도착', cls: 'leave', memo: hm(p.arriveBy) + '까지', flight: bookings.indexOf(b) });
       });
       var fl = others.filter(function (b) { return b.flight && b.date && key(b.date) === k; })[0];
       list.forEach(function (x) { if (x.cls === 'fly' && fl && x.flight == null) x.flight = bookings.indexOf(fl); all.push(x); });
@@ -636,7 +733,7 @@ var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
       html += '</tr>';
     }
     // 숙박 줄 (같은 호텔 연속이면 합치기)
-    html += '<tr class="night"><td class="per" style="writing-mode:horizontal-tb">🏨</td><td class="tm">숙박</td>';
+    html += '<tr class="night"><td class="per" style="writing-mode:horizontal-tb"></td><td class="tm">숙박</td>';
     for (var c = 0; c < perDay.length; c++) {
       var h = hotels.filter(function (x) { return x.nights.some(function (n) { return key(n) === perDay[c].k; }); })[0];
       var span2 = 1;
@@ -658,20 +755,55 @@ var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
       '<div class="section-title">기차 · 렌트카 · 기타</div>' + rest.sort(byDate).map(otherCard).join('') + addBtn('other', '기차/렌트카 등 추가');
   }
 
+  var lastSched = 'grid';
   function show(k) {
-    if (k !== 'all' && k !== 'grid' && !dayMap[k]) k = 'grid';
-    current = k; renderTabs();
-    document.getElementById('view').innerHTML = k === 'all' ? renderAll() : k === 'grid' ? renderGrid() : renderDay(k);
+    if (k !== 'all' && k !== 'grid' && k !== 'places' && !dayMap[k]) k = 'grid';
+    current = k; if (k !== 'all' && k !== 'places') lastSched = k;
+    renderTabs(); renderHeader();
+    document.getElementById('view').innerHTML = k === 'all' ? renderAll() : k === 'places' ? renderPlaces() : k === 'grid' ? renderGrid() : renderDay(k);
+  }
+
+  /* ---------- 장소 ---------- */
+  function placeItem(o) {
+    return '<div class="pitem">' + (o.edit ? editBtn(o.edit) : '') +
+      '<div class="pn">' + esc(o.name) + '</div>' + (o.kind ? '<div class="pk">' + esc(o.kind) + '</div>' : '') +
+      (o.addr ? '<div class="pa"><a href="' + maps(o.addr) + '">' + esc(o.addr) + '</a></div>' : '<div class="pm">주소 없음</div>') +
+      (o.memo ? '<div class="pm">' + esc(o.memo) + '</div>' : '') +
+      '<div class="row">' + (o.addr ? '<a class="btn primary" href="' + dirs(o.addr) + '">길찾기</a>' +
+        '<button type="button" class="btn" data-copy="' + esc(o.addr) + '" data-msg="주소 복사됨">주소 복사</button>' : '') +
+        (o.phone ? '<a class="btn" href="tel:' + esc(o.phone.replace(/[^\d+]/g, '')) + '">전화 ' + esc(o.phone) + '</a>' : '') + '</div></div>';
+  }
+  function group(title, items) { return items.length ? '<div class="section-title">' + title + '</div><div class="plist">' + items.join('') + '</div>' : ''; }
+  function renderPlaces() {
+    var own = function (test) { return places.filter(function (x) { return test(x.kind); }).map(function (x) {
+      return placeItem({ name: x.name, kind: x.kind, addr: x.addr, phone: x.phone, memo: x.memo, edit: 'p:' + places.indexOf(x) }); }); };
+    var offices = own(function (k) { return /오피스|office|사무실/i.test(k); });
+    var etc = own(function (k) { return !/오피스|office|사무실/i.test(k); });
+    var hotelItems = hotels.slice().sort(function (a, b) { return (a.checkIn || 0) - (b.checkIn || 0); }).map(function (h) {
+      var a = h.addrs.list[0];
+      return placeItem({ name: h.name, kind: h.checkIn ? label(h.checkIn) + ' 체크인 · ' + h.nights.length + '박' : '호텔', addr: a ? a.query : '' });
+    });
+    var seen = {}, airports = [];
+    others.forEach(function (b) {
+      if (!b.flight) return;
+      b.addrs.list.forEach(function (a) {
+        var lb = a.label || (b.addrs.list.length === 1 ? b.flight.from : '');
+        var k = lb || a.query; if (seen[k]) return; seen[k] = 1;
+        airports.push(placeItem({ name: lb ? lb + ' 공항' : '공항', kind: b.name, addr: a.query, memo: b.addrs.notes.join('\n') }));
+      });
+    });
+    return group('오피스', offices) + group('호텔', hotelItems) + group('공항', airports) + group('기타 장소', etc) + addBtn('place', '장소 추가');
   }
 
   function renderHeader() {
-    document.getElementById('title').textContent = C.title;
-    document.getElementById('meta').innerHTML = (days.length ? esc(label(days[0]) + ' ~ ' + label(days[days.length - 1]) + ' · ') : '') +
-      esc(C.attendees) + (DATA.canEdit ? '<br><span class="editor">✎ 편집 권한 있음</span>' : '');
+    var sec = current === 'all' ? '예약' : current === 'places' ? '장소' : '';
+    document.getElementById('title').textContent = sec || C.title;
+    document.getElementById('meta').innerHTML = sec ? (DATA.canEdit ? '<span class="editor">편집 모드</span>' : '') : (days.length ? esc(label(days[0]) + ' ~ ' + label(days[days.length - 1]) + ' · ') : '') +
+      esc(C.attendees) + (DATA.canEdit ? '<br><span class="editor">편집 모드</span>' : '');
     document.getElementById('foot').innerHTML = '시트 기준 ' + esc(DATA.updated) + ' (ET) · <a href="#" target="_self" data-reload="1">새로고침</a>' +
       (DATA.sheetUrl ? ' · <a href="' + esc(DATA.sheetUrl) + '">시트 열기</a>' : '') +
-      (DATA.canEdit ? (PIN ? ' · <a href="#" target="_self" data-lock="1">🔓 편집 잠그기</a>' : '')
-        : ' · <a href="#" target="_self" data-unlock="1">🔒 편집</a>');
+      (DATA.canEdit ? (PIN ? ' · <a href="#" target="_self" data-lock="1">편집 잠그기</a>' : '')
+        : ' · <a href="#" target="_self" data-unlock="1">편집</a>');
   }
 
   /* ---------- 편집 폼 ---------- */
@@ -686,7 +818,7 @@ var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
     else if (f.type === 'select') input = '<select name="' + f.name + '">' + f.options.concat(v && f.options.indexOf(v) < 0 ? [v] : [])
       .map(function (o) { return '<option' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
     else input = '<input type="' + (f.type || 'text') + '" name="' + f.name + '" value="' + val + '"' + req + ph +
-      (f.type === 'time' ? ' step="300"' : '') + (f.upper ? ' autocapitalize="characters"' : '') + '>';
+      (f.type === 'time' ? ' step="300"' : '') + (f.upper ? ' autocapitalize="characters"' : '') + (f.list ? ' list="' + f.list + '"' : '') + '>';
     return '<div class="f"><label>' + esc(f.label) + (f.required ? ' *' : '') + '</label>' + input + '</div>';
   }
 
@@ -763,7 +895,7 @@ var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
       fields: [F.date(),
         [{ name: 'start', label: '시작', type: 'time', required: true }, { name: 'end', label: '종료', type: 'time' }],
         { name: 'title', label: '일정 내용', required: true, ph: '예: NY/NJ RT 판매사대표 간담회' },
-        { name: 'place', label: '장소 / 주소 (입력하면 지도 연결)', ph: '예: 1 Main St, Fort Lee, NJ' },
+        { name: 'place', label: '장소 (목록에서 고르거나 주소 직접 입력)', ph: '예: 뉴저지 오피스', list: 'place-list' },
         { name: 'memo', label: '메모', type: 'textarea' }],
       validate: function (v) { if (v.end && toMin(v.end) < toMin(v.start)) return '종료 시간이 시작보다 빠릅니다'; },
       toRows: function (v) { return [{ date: md(v.date), start: v.start, end: v.end, title: v.title, place: v.place, memo: v.memo }]; }
@@ -825,6 +957,19 @@ var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
     });
   }
 
+  function placeForm(x) {
+    openForm({
+      title: x ? '장소 수정' : '장소 추가', table: 'places', old: x ? old([x]) : [],
+      values: x ? pick(x, PLACE_KEYS) : { kind: '오피스' },
+      fields: [{ name: 'name', label: '이름', required: true, ph: '예: 뉴저지 오피스' },
+        { name: 'kind', label: '구분', type: 'select', options: ['오피스', '식당', '공항·역', '호텔', '기타'] },
+        { name: 'addr', label: '주소', ph: '예: 2050 Center Ave #220, Fort Lee, NJ 07024' },
+        { name: 'phone', label: '전화 (선택)', type: 'tel' },
+        { name: 'memo', label: '메모 (선택)', type: 'textarea' }],
+      toRows: function (v) { return [{ name: v.name, kind: v.kind, addr: v.addr, phone: v.phone, memo: v.memo }]; }
+    });
+  }
+
   /* ---------- 편집 비밀번호 (외부 배포용) ---------- */
   function applyData(res) { DATA = res; C = DATA.config; build(); renderHeader(); show(current); }
   function unlockForm() {
@@ -864,6 +1009,8 @@ var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
     if (df) { var fb = bookings[+df.getAttribute('data-flight')]; if (fb) openDetail('항공 정보', flightCard(fb)); return; }
     var dh = e.target.closest('[data-hotel]');
     if (dh) { var hh = hotels[+dh.getAttribute('data-hotel')]; if (hh) openDetail('호텔 정보', hotelCard(hh)); return; }
+    var sb = e.target.closest('[data-sec]');
+    if (sb) { var sv = sb.getAttribute('data-sec'); show(sv === 'book' ? 'all' : sv === 'place' ? 'places' : lastSched); window.scrollTo(0, 0); return; }
     var tab = e.target.closest('[data-tab]');
     if (tab) { show(tab.getAttribute('data-tab')); window.scrollTo(0, 0); return; }
     var ed = e.target.closest('[data-edit]');
@@ -871,6 +1018,7 @@ var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
       detail.classList.remove('open');
       var p = ed.getAttribute('data-edit').split(':'), i = +p[1];
       if (p[0] === 's') scheduleForm(schedule[i]);
+      else if (p[0] === 'p') placeForm(places[i]);
       else if (p[0] === 'h') hotelForm(hotels[i]);
       else if (p[0] === 'f') flightForm(bookings[i]);
       else otherForm(bookings[i]);
@@ -882,6 +1030,7 @@ var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
       if (t === 'schedule') scheduleForm(null, ad.getAttribute('data-date'));
       else if (t === 'flight') flightForm(null);
       else if (t === 'hotel') hotelForm(null);
+      else if (t === 'place') placeForm(null);
       else otherForm(null);
       return;
     }
