@@ -77,18 +77,19 @@
   .flight-route .arrow::after { content: "✈︎"; position: absolute; left: 50%; top: -10px; transform: translateX(-50%);
     background: var(--card); padding: 0 8px; color: var(--sub); font-size: 14px; }
 
-  .addr { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-top: .5px solid var(--line); }
-  .addr:first-of-type { border-top: 0; }
-  .addr .txt { flex: 1; min-width: 0; font-size: 15px; }
-  .addr .txt a { color: var(--accent); }
-  .addr .lbl { font-size: 12px; color: var(--sub); margin-bottom: 1px; }
+  .addr { padding: 12px 0; border-top: .5px solid var(--line); }
+  .addr:first-of-type { border-top: 0; padding-top: 4px; }
+  .addr .lbl { font-size: 12px; font-weight: 600; color: var(--sub); margin-bottom: 2px; }
+  .addr .txt { font-size: 15px; line-height: 1.35; }
+  .addr .txt a { color: var(--ink); }
+  .addr .row { margin-top: 8px; }
 
   .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .btn { display: inline-flex; align-items: center; gap: 4px; border: 0; background: var(--fill);
     color: var(--accent); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
   .btn.primary { background: var(--accent); color: #fff; }
-  .icon-btn { flex: 0 0 auto; border: 0; background: var(--fill); color: var(--accent);
-    border-radius: 999px; padding: 5px 11px; font-size: 13px; font-weight: 500; cursor: pointer; }
+  .icon-btn { flex: 0 0 auto; display: inline-flex; align-items: center; border: 0; background: var(--fill); color: var(--accent);
+    border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 500; cursor: pointer; }
 
   .conf { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 12px; background: var(--bg); border-radius: 10px; }
   .conf .lbl { font-size: 12px; color: var(--sub); }
@@ -131,26 +132,29 @@
   .ev.alert-ev .title::before { background: var(--red); }
 
   /* 전체표 */
+  :root { --gl: #e3e3e8; --ev: rgba(0,122,255,.12); }
+  @media (prefers-color-scheme: dark) { :root { --gl: #38383a; --ev: rgba(10,132,255,.24); } }
   .grid-wrap { overflow-x: auto; background: var(--card); border-radius: 14px; box-shadow: var(--shadow); }
-  table.grid { border-collapse: collapse; width: 100%; min-width: 360px; table-layout: fixed; font-size: 11.5px; line-height: 1.25; }
-  .grid th, .grid td { border: .5px solid var(--line); padding: 3px 4px; text-align: center; vertical-align: middle; }
+  table.grid { border-collapse: collapse; width: 100%; min-width: 360px; table-layout: fixed; font-size: 13px; line-height: 1.3; }
+  .grid th, .grid td { border: 1px solid var(--gl); padding: 4px 5px; text-align: center; vertical-align: middle; }
   .grid tr:first-child th { border-top: 0; } .grid th:first-child, .grid td:first-child { border-left: 0; }
   .grid th:last-child, .grid td:last-child { border-right: 0; } .grid tr:last-child td { border-bottom: 0; }
-  .grid thead th { background: var(--card); font-size: 13px; font-weight: 600; padding: 8px 2px; cursor: pointer; }
-  .grid thead th small { display: block; font-weight: 400; color: var(--sub); font-size: 11px; }
-  .grid thead th.today { color: var(--accent); }
-  .grid thead th.today small { color: var(--accent); }
-  .grid .per { width: 22px; writing-mode: vertical-rl; font-weight: 500; color: var(--sub); background: var(--card); letter-spacing: 3px; font-size: 11px; }
-  .grid .tm { width: 42px; color: var(--sub); font-variant-numeric: tabular-nums; font-size: 10.5px; white-space: nowrap; }
-  .grid td.slot { height: 22px; }
-  .grid td.evc { cursor: pointer; font-weight: 500; background: var(--accent-soft); color: var(--ink); }
-  .grid td.evc small { display: block; font-weight: 400; color: var(--sub); font-size: 10px; }
-  .grid td.evc.move, .grid td.evc.fly, .grid td.evc.train { background: var(--fill); color: var(--sub2); font-weight: 400; }
-  .grid td.evc.meal { background: var(--warn-soft); }
-  .grid td.evc.now { box-shadow: inset 0 0 0 2px var(--now); }
-  .grid td.leave { background: var(--red-soft); color: var(--red); font-weight: 600; }
+  .grid thead th { background: var(--card); font-size: 15px; font-weight: 700; padding: 10px 2px 8px; cursor: pointer; border-bottom: 1.5px solid var(--gl); }
+  .grid thead th small { display: block; font-weight: 400; color: var(--sub); font-size: 12px; margin-top: 1px; }
+  .grid thead th.today, .grid thead th.today small { color: var(--accent); }
+  .grid .per { width: 24px; writing-mode: vertical-rl; font-weight: 600; color: var(--sub); background: var(--bg); letter-spacing: 4px; font-size: 12px; }
+  .grid .tm { width: 46px; color: var(--sub2); font-variant-numeric: tabular-nums; font-size: 12px; white-space: nowrap; background: var(--card); }
+  .grid td.slot { height: 26px; }
+  .grid td.evc { cursor: pointer; font-weight: 600; color: var(--ink); background: var(--ev); box-shadow: inset 3px 0 0 var(--accent);
+    text-align: left; padding: 6px 6px 6px 9px; word-break: keep-all; overflow-wrap: anywhere; }
+  .grid td.evc small { display: block; font-weight: 500; font-size: 12px; }
+  .grid td.evc.move, .grid td.evc.fly, .grid td.evc.train { background: var(--fill); box-shadow: inset 3px 0 0 var(--sub); color: var(--sub2); font-weight: 500; }
+  .grid td.evc.meal { background: var(--warn-soft); box-shadow: inset 3px 0 0 var(--orange); }
+  .grid td.evc.now { outline: 2px solid var(--now); outline-offset: -2px; }
+  .grid td.leave { background: var(--red-soft); box-shadow: inset 3px 0 0 var(--red); color: var(--red); font-weight: 700; }
   .grid td.leave small { color: var(--red); }
-  .grid tr.night td { background: var(--bg); font-weight: 500; padding: 8px 4px; }
+  .grid tr.night td { background: var(--bg); font-weight: 600; padding: 10px 6px; font-size: 13px; }
+  .grid tr.night td small { font-size: 12px; }
   .grid td.info { cursor: pointer; }
   .grid-note { color: var(--sub); font-size: 13px; margin: 10px 16px 0; line-height: 1.5; }
 
@@ -526,10 +530,10 @@ var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
   }
   function addrBlock(addrs) {
     return addrs.list.map(function (a) {
-      return '<div class="addr"><div class="txt">' + (a.label ? '<div class="lbl">' + esc(a.label) + '</div>' : '') +
-        '<a href="' + maps(a.query) + '">' + esc(a.text) + '</a></div>' +
-        '<button type="button" class="icon-btn" data-copy="' + esc(a.query) + '" data-msg="주소 복사됨">복사</button>' +
-        '<a class="icon-btn" href="' + dirs(a.query) + '">길찾기</a></div>';
+      return '<div class="addr">' + (a.label ? '<div class="lbl">' + esc(a.label) + '</div>' : '') +
+        '<div class="txt"><a href="' + maps(a.query) + '">' + esc(a.query) + '</a></div>' +
+        '<div class="row"><a class="icon-btn" href="' + dirs(a.query) + '">길찾기</a>' +
+        '<button type="button" class="icon-btn" data-copy="' + esc(a.query) + '" data-msg="주소 복사됨">주소 복사</button></div></div>';
     }).join('') + (addrs.notes.length ? '<div class="note">※ ' + esc(addrs.notes.join('\n※ ')) + '</div>' : '');
   }
   function confBlock(lbl, code) {
