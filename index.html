@@ -124,6 +124,7 @@
   .alert .big { font-size: 17px; font-weight: 700; color: var(--red); letter-spacing: -0.02em; }
   .alert .sub { font-size: 14px; margin-top: 3px; color: var(--sub2); }
   .alert .cd { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; background: var(--red); color: #fff; padding: 3px 10px; border-radius: 999px; }
+  .alert .gap-line { margin-top: 8px; font-size: 14px; color: var(--sub2); }
   .alert .warn-line { margin-top: 8px; font-size: 14px; font-weight: 500; color: var(--red); }
   .alert .row { margin-top: 10px; }
   .alert .btn { background: var(--card); color: var(--ink); }
@@ -284,7 +285,7 @@
 
 <script>
 // ▼ Apps Script 배포 주소 (/exec)
-var API_URL = 'https://script.google.com/macros/s/AKfycbwdq4F4eVXd-Qlt4yKVB5P62nyFIdpRTMaYvaXQ4gjsBoBKHcLDdHCDNgra_fqoRxBo/exec';
+var API_URL = 'https://script.google.com/macros/s/AKfycbzT6COz2rSrccjlAzp_lC4NmFJ2R7gwVZqrUJex8gx804RNfNNTzjrXMN-En4hv93kP/exec';
 
 var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
 
@@ -480,15 +481,16 @@ var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
     var tz = AIRPORT_TZ[f.from] || C.timezone;
     var ap = b.addrs.list.filter(function (a) { return a.label === f.from; })[0] || b.addrs.list[0];
     var apQuery = ap ? ap.query : (f.from + ' airport');
-    // 겹치는 일정 (항공 일정 자체는 제외)
-    var dk = key(b.date);
-    var conflicts = schedule.filter(function (e) {
-      if (key(e.date) !== dk || evClass(e.title) === 'fly') return false;
-      var s = toMin(e.start), en = e.end ? toMin(e.end) : s + 30;
-      return s != null && s < dep && en > leaveBy;
+    // 공항 가기 전 마지막 일정 (항공 일정 자체는 제외)
+    var dk = key(b.date), prev = null, prevEnd = null;
+    schedule.forEach(function (e) {
+      if (key(e.date) !== dk || evClass(e.title) === 'fly') return;
+      var s = toMin(e.start); if (s == null || s >= dep) return;
+      var en = e.end ? toMin(e.end) : s + 30;
+      if (prevEnd == null || en > prevEnd) { prev = e; prevEnd = en; }
     });
     return { dep: dep, buf: buf, travel: travel, assumed: assumed, arriveBy: arriveBy, leaveBy: leaveBy,
-      tz: tz, apQuery: apQuery, conflicts: conflicts };
+      tz: tz, apQuery: apQuery, prev: prev, prevEnd: prevEnd, gap: prev ? arriveBy - prevEnd : null };
   }
 
   function calLink(b, p) {
@@ -505,6 +507,17 @@ var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
       '&location=' + encodeURIComponent(p.apQuery);
   }
 
+  /* 직전 일정 종료 → 공항 도착까지 남은 시간 */
+  function gapLine(p) {
+    if (!p.prev) return '';
+    var name = '"' + esc(p.prev.title) + '"', end = hm(p.prevEnd);
+    if (p.gap <= 0) return '<div class="warn-line">' + name + '이(가) ' + end + '에 끝나서 공항 도착 시각보다 ' + dur(-p.gap) +
+      ' 늦습니다 · 일정 조정이 필요해요</div>';
+    if (p.gap < 120) return '<div class="warn-line">' + name + ' 종료(' + end + ') 후 공항 도착까지 ' + dur(p.gap) +
+      '밖에 없어요 · 이동 시간을 고려해 미리 움직이세요</div>';
+    return '<div class="gap-line">' + name + ' 종료(' + end + ') 후 공항 도착까지 ' + dur(p.gap) + ' 여유</div>';
+  }
+
   function alertBlock(b, compact) {
     var p = flightPlan(b); if (!p) return '';
     var f = b.flight, cd = '';
@@ -516,9 +529,7 @@ var DATA = { canEdit: false, bookings: [], schedule: [], config: {} };
     else if (toArrive > 0 && toArrive <= 24 * 60) cd = '<span class="cd">공항 도착까지 ' + dur(toArrive) + ' 남음</span>';
     return '<div class="alert"><div class="big">' + hm(p.arriveBy) + '까지 공항(' + esc(f.from) + ')에 도착하세요</div>' +
       '<div class="sub">비행기 ' + hm(p.dep) + ' 출발 · ' + p.buf + '분 전 도착 기준</div>' + cd +
-      p.conflicts.map(function (e) {
-        return '<div class="warn-line">"' + esc(e.title) + '" (' + esc(e.start) + (e.end ? '~' + esc(e.end) : '') + ') 일정과 겹칩니다 · 조정 필요</div>';
-      }).join('') +
+      gapLine(p) +
       (compact ? '' : '<div class="row"><a class="btn" href="' + dirs(p.apQuery) + '">소요시간 확인</a>' +
         '<a class="btn" href="' + calLink(b, p) + '">캘린더에 추가</a></div>') + '</div>';
   }
